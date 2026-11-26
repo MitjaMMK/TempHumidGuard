@@ -22,6 +22,7 @@ To person, who is responsible for storing the instruments needs to see history i
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
 
 \* System itself \*
+
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
 
 System consist of DH11 sensor, Green-status LED, Yellow Warning LED, Red Alert LED and maintenance/Acknowledgement-button connected to Rasbperry Pi Pico 2W-board, which is connected to the ThingSpeak which has connection to the TemphumidGuard-Web UI.
