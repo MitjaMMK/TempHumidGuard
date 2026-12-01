@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempHumidGuard - Soittimen olosuhdemonitori</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js kirjasto -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>TempHumidGuard -Soittimen olosuhdemonitori</h1>
+        <p id="last-updated">Haetaan tietoja...</p>
+    </header>
+
+    <main>
+        <!-- Nykyiset arvot ja tila -->
+        <section class="status-grid">
+            <div class="card" id="temp-card">
+                <h2>Lämpötila</h2>
+                <div class="value" id="current-temp">-- °C</div>
+                <div class="badge" id="temp-status">Ladataan...</div>
+            </div>
+            <div class="card" id="hum-card">
+                <h2>Kosteus</h2>
+                <div class="value" id="current-hum">-- %</div>
+                <div class="badge" id="hum-status">Ladataan...</div>
+            </div>
+            <div class="card" id="maint-card">
+                <h2>Huoltotila</h2>
+                <div class="value" id="current-maint">--</div>
+                <div class="badge" id="maint-status">Tarkistetaan...</div>
+            </div>
+        </section>
+
+        <!-- Kuvaajat -->
+        <section class="charts-grid">
+            <div class="chart-box">
+                <h3>Lämpötilahistoria (°C)</h3>
+                <canvas id="tempChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>Kosteushistoria (%)</h3>
+                <canvas id="humChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Raja-arvojen muokkaus -->
+        <section class="settings-box">
+            <h2>Muokkaa hälytys- ja varoitusrajoja</h2>
+            <form id="limits-form">
+                <div class="form-row">
+                    <label>Asetuskanavan Write API Key (tallentuu vain tähän selaimeen):
+                        <input type="password" id="config-write-key" placeholder="Syötä Write API Key" required>
+                    </label>
+                </div>
+
+                <div class="limits-grid">
+                    <fieldset>
+                        <legend>Lämpötila (°C)</legend>
+                        <label>Hälytys matala: <input type="number" step="0.5" id="tempAlarmLow" required></label>
+                        <label>Varoitus matala: <input type="number" step="0.5" id="tempWarnLow" required></label>
+                        <label>Varoitus korkea: <input type="number" step="0.5" id="tempWarnHigh" required></label>
+                        <label>Hälytys korkea: <input type="number" step="0.5" id="tempAlarmHigh" required></label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Kosteus (%)</legend>
+                        <label>Hälytys matala: <input type="number" step="1" id="humAlarmLow" required></label>
+                        <label>Varoitus matala: <input type="number" step="1" id="humWarnLow" required></label>
+                        <label>Varoitus korkea: <input type="number" step="1" id="humWarnHigh" required></label>
+                        <label>Hälytys korkea: <input type="number" step="1" id="humAlarmHigh" required></label>
+                    </fieldset>
+                </div>
+
+                <button type="submit" id="save-btn">Tallenna uudet raja-arvot ThingSpeakiin</button>
+                <p id="save-feedback" class="feedback"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="script/app.js"></script>
+</body>
+</html>
