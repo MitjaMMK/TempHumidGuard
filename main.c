@@ -60,7 +60,7 @@ void evaluate_condition(float value, float alarm_low, float warn_low, float warn
         *blink_duration = FLASH_SHORT_MS;
     }
     else if (value <= warn_low) {
-        *led_pin =YELLOW_LED_PIN; // Varoitus LED
+        *led_pin = YELLOW_LED_PIN; // Varoitus LED
         *flash_count = 3; // Liian matala = 3 vilkahdusta
         *blink_duration = FLASH_SHORT_MS;
     }
@@ -166,7 +166,7 @@ static void ts_dns_found_cb(const char *name, const ip_addr_t *ipaddr, void *cal
     }
 }
 
-// Funktio, jota kutsutaan pääsilmukasta
+// ThingSpeak-lähetys
 void send_to_thingspeak(float temp, float hum, int maintenance_status) 
 {
     // Rakennetaan lähetettävä tietopaketti
